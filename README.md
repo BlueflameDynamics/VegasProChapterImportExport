@@ -44,7 +44,7 @@ calculation for generalized use overcoming the original's assumed 1/1000 time\_b
 
 # Setup of Export Script
 
-* download the `\\\[Custom] Export Chapters with Names.cs` script
+* download the `[Custom] Export Chapters with Names.cs` script
 
   * you can rename the script.
 * place the file in the same location as the Import script.
