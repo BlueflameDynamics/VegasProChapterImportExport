@@ -12,7 +12,7 @@ using ScriptPortal.Vegas;
 // Original version only works reliably on OBS-generated MP4 files
 // where time_base = 1/1000.
 // Created 2026/11/22 by Randy Turner
-// Version 1.1 for Vegas Pro 23 or later
+// Version 1.1 for Vegas Pro 20 or later
 // Imports MP4/M4V chapters as titled Vegas Project Markers
 // using FFProbe chapter metadata.
 // This version extends the original implementation by honoring
