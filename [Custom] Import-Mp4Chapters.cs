@@ -6,17 +6,65 @@ using Newtonsoft.Json;
 using System.Windows.Forms;
 using ScriptPortal.Vegas;
 
-//Custom Vegas Pro Script
-//Based upon https://github.com/HimmDawg/VegasChapterImportFromObs
-//Which only works when time_base = 1/1000.
-//Created 2026\11\22 by Randy Turner, Version: 1.1
-//Imports mp4/m4v Chapters as Titled Markers using FFProbe.
-//This version extended to include time_base in position calculation
-//allowing general use on mp4\m4v files.
-//Requires FFProbe to be installed and in the system path.
-//FFProbe is part of the FFmpeg project, which can be downloaded from https://ffmpeg.org/download.html
-//Newtonsoft.Json Replaces System.Text.JSON in Vegas Pro 23 and later due to version compatibility issues with System.Memory.dll.
-//Newtonsoft.Json can be installed via NuGet or downloaded from https://www.newtonsoft.com/json.
+// Custom Vegas Pro Script
+// Based upon original:
+// at: https://github.com/HimmDawg/VegasChapterImportFromObs
+// Original version only works reliably on OBS-generated MP4 files
+// where time_base = 1/1000.
+// Created 2026/11/22 by Randy Turner
+// Version 1.1 for Vegas Pro 23 or later
+// Imports MP4/M4V chapters as titled Vegas Project Markers
+// using FFProbe chapter metadata.
+// This version extends the original implementation by honoring
+// the FFProbe time_base value when calculating marker positions,
+// allowing chapter imports from a wider variety of MP4/M4V files.
+// Requires FFProbe to be installed and available in the system PATH.
+// FFProbe is distributed as part of the FFmpeg project at:
+// https://ffmpeg.org/download.html
+//
+// Newtonsoft.Json is intentionally used instead of System.Text.Json.
+//
+// Vegas Pro scripting executes inside the host application's .NET
+// environment and does not provide control over assembly binding
+// redirects or dependency resolution.
+//
+// Testing with System.Text.Json produced the following runtime error:
+//
+//     System.IO.FileLoadException:
+//     Could not load file or assembly
+//     'System.Memory, Version=4.0.1.1'
+//
+//     The located assembly's manifest definition does not
+//     match the assembly reference.
+//
+//     HRESULT: 0x80131040
+//
+// Vegas Pro scripting executes inside the host application's
+// .NET environment and does not provide control over assembly
+// binding redirects or dependency resolution.
+//
+// The CLR located a System.Memory assembly, but its manifest
+// did not satisfy the assembly reference required by the
+// available System.Text.Json implementation. Because assembly
+// binding is controlled by the host application, the script
+// cannot reliably resolve the mismatch.
+//
+// Newtonsoft.Json avoids this dependency issue in the Vegas
+// scripting environment and has proven reliable across
+// tested Vegas Pro versions.
+
+// Newtonsoft.Json has no such dependency issue in the Vegas
+// scripting environment and has proven reliable across
+// tested Vegas Pro versions.
+//
+// Because the JSON returned by FFProbe is small and simple, the
+// reliability and compatibility of Newtonsoft.Json outweigh any
+// potential performance advantages of System.Text.Json.
+//
+// Future maintainers:
+// Do not replace Newtonsoft.Json with System.Text.Json without first
+// verifying compatibility with the specific Vegas Pro version and its
+// loaded .NET assemblies.
 
 public class EntryPoint
 {
