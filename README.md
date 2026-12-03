@@ -23,10 +23,10 @@ calculation for generalized use overcoming the original's assumed 1/1000 time\_b
 # Setup of Import Script
 
 * install `ffprobe` and add it to your PATH (e.g. use winget like: https://winstall.app/apps/Gyan.FFmpeg , it'll automatically add the executable to PATH)
-* download the `\\\[Custom] Import-Mp4Chapters.cs` script and the `\\\[Custom] Import-Mp4Chapters.cs.config`
+* download the `[Custom] Import-Mp4Chapters.cs` script and the `[Custom] Import-Mp4Chapters.cs.config`
 
   * you can rename the script, but make sure that the config file has the same name, followed by `.config`
-* place both files in `C:\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\Program Files\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\VEGAS\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\VEGAS Pro x.0\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\Script Menu`
+* place both files in `C:\Program Files\VEGAS\VEGAS Pro x.0\Script Menu`
 
   * if not available, choose either of the locations listed here https://help.magix-hub.com/video/vegas/21/en/content/topics/external/vegasscriptfaq.html#1.10
 
